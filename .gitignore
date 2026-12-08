@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+.env
+test-results/
+playwright-report/
+
+# Local database and gameplay data
+game.sqlite
+game.sql
+match-log.json
