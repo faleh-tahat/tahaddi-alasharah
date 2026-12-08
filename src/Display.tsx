@@ -147,17 +147,21 @@ export function Display({ id }: { id: string }) {
     </section>}
 
     {state && onBoard && state.question && <section className="stage">
-      <div className="question-header">
-        <div className="question-meta">
-          <span className="pill">الجولة {state.round} من {state.total}</span>
-          <span className="pill gold">{state.question.category}</span>
-          <span className="pill">{kindLabels[state.question.kind]}</span>
-          {state.golden && <span className="pill golden"><Icon name="star" size={14} />الجولة الذهبية ×2</span>}
-          {state.phase === 'roundEnd' && <span className="pill"><Icon name="flag" size={14} />انتهت الجولة</span>}
-        </div>
-        <h1>{state.question.text}</h1>
-      </div>
       <div className="stage-grid">
+        <aside className="stage-side" aria-label="الفرق">
+          <AbilityBanner state={state} />
+          <Scoreboard state={state} />
+        </aside>
+        <div className="question-header">
+          <div className="question-meta">
+            <span className="pill">الجولة {state.round} من {state.total}</span>
+            <span className="pill gold">{state.question.category}</span>
+            <span className="pill">{kindLabels[state.question.kind]}</span>
+            {state.golden && <span className="pill golden"><Icon name="star" size={14} />الجولة الذهبية ×2</span>}
+            {state.phase === 'roundEnd' && <span className="pill"><Icon name="flag" size={14} />انتهت الجولة</span>}
+          </div>
+          <h1>{state.question.text}</h1>
+        </div>
         <div className="board" aria-label="لوحة الإجابات">
           {state.slots.map(slot => {
             const fresh = effect?.kind === 'correct' && effect.rank === slot.rank && state.now - effect.at < 1800;
@@ -171,10 +175,6 @@ export function Display({ id }: { id: string }) {
             </div>;
           })}
         </div>
-        <aside className="stage-side" aria-label="الفرق">
-          <AbilityBanner state={state} />
-          <Scoreboard state={state} />
-        </aside>
       </div>
       <footer className="stage-footer">
         <div className="progress"><span><bdi>{state.found} / 10</bdi> إجابات مكتشفة</span>
