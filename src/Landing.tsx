@@ -52,30 +52,40 @@ export function Landing() {
       {host && <a className="button ghost" href="/admin"><Icon name="sliders" size={18} />لوحة الإدارة</a>}
     </header>
     <section className="hero">
-      <div>
-        <p className="eyebrow">لعبة معلومات عامة جماعية</p>
-        <h1>تحدّي <span>العشرة</span></h1>
-        <p className="lead">سؤال واحد وعشر إجابات. من فريقين إلى ثمانية فرق، على شاشة واحدة للجمهور، والحكم يدير اللعبة من هاتفه.</p>
-        <ol className="steps" aria-label="طريقة اللعب">
-          <li><div><b>اعرض المباراة</b><span>افتحها على التلفزيون أو البروجيكتور.</span></div></li>
-          <li><div><b>اربط هاتف الحكم</b><span>امسح رمز QR وأدخل الرمز الخاص المكوّن من 8 أرقام.</span></div></li>
-          <li><div><b>ابدأ التحدّي</b><span>بعد كل إجابة ينتقل الدور إلى الفريق التالي.</span></div></li>
-        </ol>
+      <div className="hero-copy">
+        <p className="eyebrow">مسابقة معلومات عامة مباشرة</p>
+        <h1>تحدّي <span>العشرة</span><small>كل إجابة تصنع الفارق.</small></h1>
+        <p className="lead">اكشفوا الإجابات، اجمعوا النقاط، وتنافسوا جولةً بعد جولة. شاشة واحدة للجميع، وتحكّم سهل من الهاتف.</p>
+        <ul className="hero-highlights" aria-label="مميزات اللعبة">
+          <li><span className="highlight-icon"><Icon name="users" size={18} /></span><span><b>2–8 فرق</b><small>العبوا كفريق</small></span></li>
+          <li><span className="highlight-icon"><Icon name="list" size={18} /></span><span><b>10 إجابات</b><small>في كل سؤال</small></span></li>
+          <li><span className="highlight-icon"><Icon name="phone" size={18} /></span><span><b>حكم من الهاتف</b><small>إدارة بلا تعقيد</small></span></li>
+        </ul>
+        <div className="hero-footnote"><span className="live-mark" />تجربة جماعية على التلفزيون أو البروجيكتور</div>
       </div>
       <aside className="start-card" aria-labelledby="start-title">
-        <h2 id="start-title">ابدأ اللعب</h2>
+        <div className="start-card-head">
+          <div><p className="start-kicker">جاهزون للتحدّي؟</p><h2 id="start-title">ابدأ المباراة</h2><p>جهّز الشاشة، واربط هاتف الحكم، ثم انطلق.</p></div>
+          <span className="start-emblem" aria-hidden="true"><Icon name="play" size={25} /></span>
+        </div>
         {meta && <div className="bank-status">
           <Icon name="database" size={22} />
-          <div><b className="num">{meta.available}</b><span>سؤال متاح في {meta.categories.length} فئة</span></div>
+          <div><b className="num">{meta.available}</b><span>سؤال متاح للعب</span></div>
+          <span className="bank-categories">{meta.categories.length} فئات</span>
           {host && <a className="link-button" href="/admin">إدارة الأسئلة</a>}
         </div>}
         {empty && <Message tone="warning">{noQuestionsMessage}</Message>}
-        <button className="button primary lg wide" onClick={() => void create()} disabled={Boolean(busy)}>
+        <button className="button primary lg wide start-button" onClick={() => void create()} disabled={Boolean(busy)}>
           {busy === 'new' ? <><span className="spinner" aria-hidden="true" />جارٍ إنشاء المباراة…</> : <><Icon name="plus" />مباراة جديدة</>}
         </button>
+        <div className="start-steps" aria-label="خطوات اللعب">
+          <span><b>١</b> افتح شاشة العرض</span><i aria-hidden="true" />
+          <span><b>٢</b> امسح رمز الحكم</span><i aria-hidden="true" />
+          <span><b>٣</b> ابدأ الجولة</span>
+        </div>
         {error && <Message>{error}</Message>}
         {open.length > 0 && <div className="resume">
-          <h3>استكمال مباراة متوقفة</h3>
+          <div className="resume-heading"><h3>تابع من حيث توقفت</h3><span>{open.length} مباريات</span></div>
           <ul>{open.map(match => <li key={match.id}>
             <span className="resume-copy"><b>مباراة #{match.number}</b>
               <span>{match.teams.map(team => team.name + ' ' + team.score).join(' • ')}</span>

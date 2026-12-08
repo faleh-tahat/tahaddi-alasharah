@@ -4,6 +4,7 @@ data/
 .env
 test-results/
 playwright-report/
+.playwright-cli/
 
 # Local database and gameplay data
 game.sqlite
